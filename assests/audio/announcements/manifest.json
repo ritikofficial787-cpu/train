@@ -1,0 +1,25 @@
+{
+  "files": {},
+  "expectedRecordings": {
+    "arrive_12951": {
+      "file": "/assests/audio/announcements/arrive_12951.mp3",
+      "hindi": "यात्रीगण कृपया ध्यान दें। गाड़ी संख्या १२९५१, मुंबई राजधानी एक्सप्रेस, प्लेटफॉर्म नंबर दो पर कुछ ही समय में आने वाली है। कृपया सुरक्षित दूरी बनाए रखें।"
+    },
+    "depart_12952": {
+      "file": "/assests/audio/announcements/depart_12952.mp3",
+      "hindi": "यात्रीगण कृपया ध्यान दें। गाड़ी संख्या १२९५२, नई दिल्ली राजधानी एक्सप्रेस, प्लेटफॉर्म नंबर एक से प्रस्थान करने वाली है।"
+    },
+    "platform_luggage": {
+      "file": "/assests/audio/announcements/platform_luggage.mp3",
+      "hindi": "कृपया ध्यान दें, प्लेटफॉर्म नंबर तीन पर आने वाली गाड़ी के यात्रियों से अनुरोध है कि वे अपने सामान का ध्यान रखें।"
+    },
+    "crossing_warning": {
+      "file": "/assests/audio/announcements/crossing_warning.mp3",
+      "hindi": "कृपया ध्यान दें, रेलवे फाटक बंद हो रहा है। फाटक पार करने का प्रयास न करें।"
+    },
+    "station_cleanliness": {
+      "file": "/assests/audio/announcements/station_cleanliness.mp3",
+      "hindi": "यात्रियों से अनुरोध है कि वे रेलवे स्टेशन परिसर में स्वच्छता बनाए रखें और रेलवे नियमों का पालन करें।"
+    }
+  }
+}

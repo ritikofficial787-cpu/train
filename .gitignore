@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.gltf-cache/
+assests/golden-line-master/
+assests/golden-line-master.zip
+assests/MORE MODEL/alishan-sacred-tree-station-segment-b.glb
+assests/MORE MODEL/generated_nyc_city.glb
+assests/roads and car/emd_gp7_western_pacific_713.glb
+.DS_Store
+Thumbs.db

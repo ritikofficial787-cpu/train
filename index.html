@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Indian Train Simulator | 3D Railway Game</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen">
+    <div class="loader-card">
+      <div class="loader-badge">INDIAN RAILWAYS • SIMULATOR</div>
+      <h1>WAP-4 Endless Express</h1>
+      <p id="loading-status">Initializing 3D world &amp; loading GLB assets...</p>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill"></div>
+        </div>
+      <div class="loader-meta">
+        <span id="loading-percent">0%</span>
+        <span id="loading-file">Preparing...</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- Main HUD -->
+  <div id="hud" class="hidden">
+    <!-- Top Info Strip -->
+    <header class="hud-top">
+      <div class="hud-pill route-pill">
+        <div class="pill-group">
+          <span class="label">CURRENT / LAST</span>
+          <span id="hud-current-station" class="value">NEW DELHI JN</span>
+          </div>
+        <div class="divider"></div>
+        <div class="pill-group">
+          <span class="label">NEXT STATION</span>
+          <span id="hud-next-station" class="value accent">AGRA CANTT • 2.4 km</span>
+          </div>
+        <div class="divider"></div>
+        <div class="pill-group">
+          <span class="label">DISTANCE</span>
+          <span id="hud-distance" class="value">0.00 km</span>
+          </div>
+        </div>
+
+      <div class="hud-pill status-pill">
+        <div class="pill-group">
+          <span class="label">TRACK</span>
+          <span id="hud-track" class="value track-badge">TRACK 1 (L)</span>
+          </div>
+        <div class="divider"></div>
+        <div class="pill-group">
+          <span class="label">ZONE</span>
+          <span id="hud-zone" class="value">ZONE 1 • CITY</span>
+          </div>
+        <div class="divider"></div>
+        <div class="pill-group">
+          <span class="label">SIGNAL</span>
+          <span id="hud-signal" class="value">GREEN</span>
+          </div>
+        <div class="divider"></div>
+        <div class="pill-group">
+          <span class="label">CAMERA [C]</span>
+          <span id="hud-camera-name" class="value">Third-Person</span>
+          </div>
+        </div>
+
+      <div class="hud-actions">
+        <button id="btn-audio" class="icon-btn" title="Enable / Mute Audio">🔊 <span>Audio</span></button>
+        <button id="btn-toggle-controls" class="icon-btn" title="Hide / Show Driving Controls">👁 <span>Controls</span></button>
+        <button id="btn-camera" class="icon-btn" title="Switch Camera (C)">📷 <span>Cam</span></button>
+        <button id="btn-pause" class="icon-btn" title="Pause / Resume">⏸</button>
+        <button id="btn-fullscreen" class="icon-btn" title="Fullscreen">⛶</button>
+        <button id="btn-settings" class="icon-btn" title="Settings">⚙</button>
+        </div>
+    </header>
+
+    <!-- Notification Toast -->
+    <div id="hud-toast" class="hud-toast hidden"></div>
+
+    <!-- Collision Warning Sign -->
+    <div id="collision-warning" class="collision-warning hidden">
+      ⚠ COLLISION WARNING! CHANGE LANE NOW!
+      </div>
+
+    <!-- Bottom Left: Speedometer & Telemetry -->
+    <section class="hud-bottom-left">
+      <div class="speedo-card">
+        <div class="speedo-header">
+          <span id="hud-engine-status" class="engine-badge off">ENGINE OFF</span>
+          <span id="hud-direction" class="dir-badge">FWD</span>
+          </div>
+        <div class="speedo-main">
+          <span id="hud-speed" class="speed-number">0</span>
+          <span class="speed-unit">KM/H</span>
+          </div>
+        <div class="speed-bar-wrap">
+          <div id="hud-speed-bar" class="speed-bar-fill"></div>
+          </div>
+        <div class="telemetry-bars">
+          <div class="t-row">
+            <span>THR</span>
+            <div class="t-track"><div id="hud-throttle-bar" class="t-fill thr"></div></div>
+            </div>
+          <div class="t-row">
+            <span>BRK</span>
+            <div class="t-track"><div id="hud-brake-bar" class="t-fill brk"></div></div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- Bottom Right: Train Control Panel -->
+    <section class="hud-bottom-right">
+      <div class="control-deck">
+        <div class="deck-row">
+          <button id="btn-autopilot" class="ctrl-btn auto-btn">AUTOPILOT [T]</button>
+          <button id="btn-reverse" class="ctrl-btn">REVERSE [R]</button>
+          <button id="btn-horn" class="ctrl-btn horn-btn">HORN [H]</button>
+          </div>
+        <div class="deck-row">
+          <button id="btn-left-track" class="ctrl-btn track-btn">⬅ LEFT TRACK [A]</button>
+          <button id="btn-right-track" class="ctrl-btn track-btn">RIGHT TRACK [D] ➡</button>
+          </div>
+        <div class="deck-row primary-drive">
+          <button id="btn-accel" class="ctrl-btn drive-accel">ACCELERATE [W]</button>
+          <button id="btn-brake" class="ctrl-btn drive-brake">BRAKE [S]</button>
+          <button id="btn-ebrake" class="ctrl-btn drive-ebrake">EMERG [SPACE]</button>
+          </div>
+        </div>
+    </section>
+    <div class="watermark">Made by Ritik</div>
+    </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>SIMULATION PAUSED</h2>
+      <p>Indian Railway Endless Express</p>
+      <div class="modal-actions">
+        <button id="btn-resume" class="ctrl-btn engine-btn">RESUME</button>
+        <button id="btn-open-settings-from-pause" class="ctrl-btn">SETTINGS</button>
+        </div>
+      </div>
+    </div>
+
+  <!-- Game Over / Collision Modal -->
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-card gameover-card">
+      <div class="gameover-badge">💥 TRAIN COLLISION</div>
+      <h2>YOU LOST THE GAME</h2>
+      <p id="gameover-reason">You collided with an oncoming train on the same track.</p>
+      <p id="gameover-distance" class="gameover-stat">Distance Traveled: 0.00 km</p>
+      <div class="modal-actions">
+        <button id="btn-restart-game" class="ctrl-btn engine-btn">RESTART NEW GAME</button>
+        </div>
+      </div>
+    </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card settings-card">
+      <div class="modal-header">
+        <h2>SIMULATOR SETTINGS</h2>
+        <button id="btn-close-settings" class="icon-btn">✕</button>
+        </div>
+
+      <div class="setting-group">
+        <label>TIME OF DAY &amp; LIGHTING</label>
+        <div class="segmented" id="lighting-presets">
+          <button data-preset="day" class="seg-btn active">Day</button>
+          <button data-preset="sunrise" class="seg-btn">Sunrise</button>
+          <button data-preset="sunset" class="seg-btn">Sunset</button>
+          <button data-preset="night" class="seg-btn">Night</button>
+          </div>
+        </div>
+
+      <div class="setting-group">
+        <label>WEATHER</label>
+        <div class="segmented" id="weather-presets">
+          <button data-weather="clear" class="seg-btn active">Clear</button>
+          <button data-weather="cloudy" class="seg-btn">Cloudy</button>
+          <button data-weather="rain" class="seg-btn">Rain</button>
+          </div>
+        </div>
+
+      <div class="setting-group">
+        <label>GRAPHICS QUALITY</label>
+        <div class="segmented" id="quality-presets">
+          <button data-quality="high" class="seg-btn">High</button>
+          <button data-quality="balanced" class="seg-btn active">Balanced</button>
+          <button data-quality="mobile" class="seg-btn">Mobile</button>
+          </div>
+        </div>
+
+      <div class="setting-group">
+        <label>AI TRAIN TRAFFIC</label>
+        <div class="segmented" id="traffic-presets">
+          <button data-traffic="low" class="seg-btn">Low (2)</button>
+          <button data-traffic="medium" class="seg-btn active">Medium (4)</button>
+          <button data-traffic="high" class="seg-btn">High (6)</button>
+          </div>
+        </div>
+
+      <div class="setting-group">
+        <label>3D POSITIONAL AUDIO VOLUMES</label>
+        <div class="audio-sliders">
+          <div class="slider-row"><span>Master</span><input id="vol-master" type="range" min="0" max="1" step="0.05" value="0.85" /></div>
+          <div class="slider-row"><span>Engine</span><input id="vol-engine" type="range" min="0" max="1" step="0.05" value="0.80" /></div>
+          <div class="slider-row"><span>Horn</span><input id="vol-horn" type="range" min="0" max="1" step="0.05" value="0.90" /></div>
+          <div class="slider-row"><span>Track</span><input id="vol-track" type="range" min="0" max="1" step="0.05" value="0.75" /></div>
+          <div class="slider-row"><span>Environment</span><input id="vol-env" type="range" min="0" max="1" step="0.05" value="0.70" /></div>
+          <div class="slider-row"><span>Announcements</span><input id="vol-announce" type="range" min="0" max="1" step="0.05" value="0.85" /></div>
+          </div>
+        <p id="audio-status-note" class="audio-note">20 Indian Railway audio clips ready. Click Audio or Start Engine to enable.</p>
+        </div>
+
+      <div class="setting-group shortcuts-box">
+        <label>KEYBOARD CONTROLS</label>
+        <div class="shortcut-grid">
+          <span><b>W / ↑</b> Accelerate</span>
+          <span><b>S / ↓</b> Brake</span>
+          <span><b>Space</b> Emergency Brake</span>
+          <span><b>H</b> Horn</span>
+          <span><b>T</b> Autopilot</span>
+          <span><b>R</b> Reverse Gear</span>
+          <span><b>A / D</b> Switch Track</span>
+          <span><b>C</b> Switch Camera</span>
+          <span><b>P</b> Pause / Resume</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
