@@ -9,57 +9,57 @@ import {
 
 const ASSET_PATHS = {
   // Primary Rolling Stock & Stations
-  wap4: '/assests/wap-4__indian_electric_engine_locomotive.glb',
-  coach: '/assests/indian_train__interior__exterior.glb',
-  station: '/assests/psx-stylized_indian_railway_station_game-ready.glb',
-  tokyoStation: '/assests/MORE MODEL/tokyo_station_a.glb',
+  wap4: './assests/wap-4__indian_electric_engine_locomotive.glb',
+  coach: './assests/indian_train__interior__exterior.glb',
+  station: './assests/psx-stylized_indian_railway_station_game-ready.glb',
+  tokyoStation: './assests/MORE MODEL/tokyo_station_a.glb',
 
   // Additional Trains & Freight for Yards / Stations
-  class91: '/assests/MORE MODEL/train_-_class_91_power_unit_gner_livery.glb',
-  mark3: '/assests/MORE MODEL/train_-_mark_3_carriage_std_open_rail_blue.glb',
-  ginzaTrain: '/assests/MORE MODEL/japan_train_tokyo_metro_ginza_line__low_poly.glb',
-  highSpeedTrain: '/assests/MORE MODEL/high-speed_train.glb',
-  hl2Dmu: '/assests/half-life_2_dr1a_dmu.glb',
-  hl2Freight: '/assests/hlf-life_2_hd-remastered_trains.glb',
+  class91: './assests/MORE MODEL/train_-_class_91_power_unit_gner_livery.glb',
+  mark3: './assests/MORE MODEL/train_-_mark_3_carriage_std_open_rail_blue.glb',
+  ginzaTrain: './assests/MORE MODEL/japan_train_tokyo_metro_ginza_line__low_poly.glb',
+  highSpeedTrain: './assests/MORE MODEL/high-speed_train.glb',
+  hl2Dmu: './assests/half-life_2_dr1a_dmu.glb',
+  hl2Freight: './assests/hlf-life_2_hd-remastered_trains.glb',
 
   // Mountains & Snow Mountains
-  peakMountain: '/assests/MORE MODEL/peak_mountain_hiking_trail.glb',
-  snowMountain: '/assests/MORE MODEL/snow_mountain_road.glb',
+  peakMountain: './assests/MORE MODEL/peak_mountain_hiking_trail.glb',
+  snowMountain: './assests/MORE MODEL/snow_mountain_road.glb',
 
   // Bridges & Crossings
-  stoneBridge: '/assests/MORE MODEL/railway_stone_bridge.glb',
-  tramBridge: '/assests/MORE MODEL/science_fiction_tramtrain_bridge..glb',
-  roadBridge: '/assests/bridge_road_lowpoly_2.glb',
-  crossing: '/assests/3_concrete_railway_crossings.glb',
-  railSection: '/assests/modular_railway_section_part.3_derivative.glb',
+  stoneBridge: './assests/MORE MODEL/railway_stone_bridge.glb',
+  tramBridge: './assests/MORE MODEL/science_fiction_tramtrain_bridge..glb',
+  roadBridge: './assests/bridge_road_lowpoly_2.glb',
+  crossing: './assests/3_concrete_railway_crossings.glb',
+  railSection: './assests/modular_railway_section_part.3_derivative.glb',
 
   // Buildings & Cities
-  buildingsPack: '/assests/3_unique_game-ready_buildings.glb',
-  izba: '/assests/russian_izba_game_asset_v05.glb',
-  brutalist: '/assests/MORE MODEL/brutalist_building.glb',
-  tokyoScene: '/assests/MORE MODEL/tokyo_scene_gameready.glb',
-  nycCity: '/assests/MORE MODEL/generated_nyc_city.glb',
-  lightsScene: '/assests/MORE MODEL/lights_shining_in_darkness.glb',
+  buildingsPack: './assests/3_unique_game-ready_buildings.glb',
+  izba: './assests/russian_izba_game_asset_v05.glb',
+  brutalist: './assests/MORE MODEL/brutalist_building.glb',
+  tokyoScene: './assests/MORE MODEL/tokyo_scene_gameready.glb',
+  nycCity: './assests/MORE MODEL/generated_nyc_city.glb',
+  lightsScene: './assests/MORE MODEL/lights_shining_in_darkness.glb',
 
   // Trees
-  treeLowPoly: '/assests/tree_low_poly_lowpoly.glb',
-  treeOld: '/assests/low_poly_big_old_tree_3d_model_free.glb',
+  treeLowPoly: './assests/tree_low_poly_lowpoly.glb',
+  treeOld: './assests/low_poly_big_old_tree_3d_model_free.glb',
 
   // Roads & Cars Folder
-  asphalt8Cars: '/assests/roads and car/asphalt_8_generic_traffic_cars.glb',
-  lowpolyTrafficCars: '/assests/roads and car/traffic_ai_vehicles_lowpoly.glb',
-  openableCars: '/assests/roads and car/10_low_poly_traffic_cars_-_openable_doors.glb',
-  sourceVehicles: '/assests/roads and car/source_engine_vehicles.glb',
-  rusticTerrain: '/assests/roads and car/rustic_autumn_road.glb',
-  mountainRoad: '/assests/roads and car/mountain_road.glb',
-  nevadaDesert: '/assests/roads and car/asphalt_8_-_nevada.glb'
+  asphalt8Cars: './assests/roads and car/asphalt_8_generic_traffic_cars.glb',
+  lowpolyTrafficCars: './assests/roads and car/traffic_ai_vehicles_lowpoly.glb',
+  openableCars: './assests/roads and car/10_low_poly_traffic_cars_-_openable_doors.glb',
+  sourceVehicles: './assests/roads and car/source_engine_vehicles.glb',
+  rusticTerrain: './assests/roads and car/rustic_autumn_road.glb',
+  mountainRoad: './assests/roads and car/mountain_road.glb',
+  nevadaDesert: './assests/roads and car/asphalt_8_-_nevada.glb'
 };
 
 export class AssetLibrary {
   constructor() {
     this.loader = new GLTFLoader();
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('/draco/');
+    dracoLoader.setDecoderPath('./draco/');
     this.loader.setDRACOLoader(dracoLoader);
     // Register fallback plugin so KHR_materials_pbrSpecularGlossiness GLBs load cleanly
     this.loader.register(() => ({

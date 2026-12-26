@@ -2,22 +2,22 @@ import * as THREE from 'three';
 import { AnnouncementSystem } from './announcementSystem.js';
 
 export const AUDIO_FILES_SPEC = {
-  engine_start: '/assests/audio/engine_start.mp3',
-  engine_idle: '/assests/audio/engine_idle.mp3',
-  engine_run: '/assests/audio/engine_run.mp3',
-  engine_stop: '/assests/audio/engine_stop.mp3',
-  horn_long: '/assests/audio/horn_long.mp3',
-  horn_short: '/assests/audio/horn_short.mp3',
-  horn_repeat: '/assests/audio/horn_repeat.mp3',
-  ai_horn: '/assests/audio/ai_horn.mp3',
-  track_roll: '/assests/audio/track_roll.mp3',
-  track_joint: '/assests/audio/track_joint.mp3',
-  brake_air: '/assests/audio/brake_air.mp3',
-  brake_squeal: '/assests/audio/brake_squeal.mp3',
-  crossing_bell: '/assests/audio/crossing_bell.mp3',
-  station_ambience: '/assests/audio/station_ambience.mp3',
-  birds: '/assests/audio/birds.mp3',
-  wind: '/assests/audio/wind.mp3'
+  engine_start: './assests/audio/engine_start.mp3',
+  engine_idle: './assests/audio/engine_idle.mp3',
+  engine_run: './assests/audio/engine_run.mp3',
+  engine_stop: './assests/audio/engine_stop.mp3',
+  horn_long: './assests/audio/horn_long.mp3',
+  horn_short: './assests/audio/horn_short.mp3',
+  horn_repeat: './assests/audio/horn_repeat.mp3',
+  ai_horn: './assests/audio/ai_horn.mp3',
+  track_roll: './assests/audio/track_roll.mp3',
+  track_joint: './assests/audio/track_joint.mp3',
+  brake_air: './assests/audio/brake_air.mp3',
+  brake_squeal: './assests/audio/brake_squeal.mp3',
+  crossing_bell: './assests/audio/crossing_bell.mp3',
+  station_ambience: './assests/audio/station_ambience.mp3',
+  birds: './assests/audio/birds.mp3',
+  wind: './assests/audio/wind.mp3'
 };
 
 const STORAGE_KEY = 'indian_rail_audio_v1';
@@ -141,7 +141,7 @@ export class AudioEngine {
     this._checkedManifest = true;
 
     try {
-      const res = await fetch('/assests/audio/manifest.json');
+      const res = await fetch('./assests/audio/manifest.json');
       if (!res.ok) return;
       const manifest = await res.json();
       const loader = new THREE.AudioLoader();

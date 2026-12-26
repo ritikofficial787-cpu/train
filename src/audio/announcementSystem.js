@@ -78,7 +78,7 @@ export class AnnouncementSystem {
     this._loadedManifest = true;
 
     try {
-      const res = await fetch('/assests/audio/announcements/manifest.json');
+      const res = await fetch('./assests/audio/announcements/manifest.json');
       if (!res.ok) return;
       const data = await res.json();
       this.expectedScripts = data.expectedRecordings || {};
